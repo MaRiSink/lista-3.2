@@ -1,0 +1,146 @@
+----Zadanie 1
+SELECT *
+FROM gracze
+WHERE 
+wiek > ( SELECT AVG(wiek) FROM gracze);
+
+
+
+
+----Zadanie 2
+SELECT
+ COUNT(ocena) AS [ilosc_najnizszych_ocen]
+FROM oceny
+WHERE 
+ocena = ( SELECT MIN(ocena) FROM oceny);
+
+
+
+
+
+----Zadanie 3
+SELECT
+    id_gry,
+    ocena AS [najwyzsza_ocena]
+FROM oceny
+WHERE
+    ocena = (SELECT MAX(ocena) FROM oceny)
+ORDER BY
+    id_gry ASC;
+
+
+
+
+----Zadanie 4
+SELECT
+(
+ (SELECT
+    COUNT(*)
+FROM oceny
+WHERE 
+  stan = "chce kupic"
+) / count(*)
+    ) * 100 AS [chciane],
+( 
+(SELECT
+    COUNT(*)
+FROM oceny
+WHERE 
+  stan = "posiada"
+) / count(*)
+    ) * 100 AS [posiadane],
+( 
+(SELECT
+    COUNT(*)
+FROM oceny
+WHERE 
+  stan = "sprzedal"
+) / count(*)
+    ) * 100 AS [sprzedane]
+FROM oceny;
+ 
+
+
+
+
+
+----Zadanie 5
+SELECT *
+FROM oceny
+WHERE 
+id_gry IN
+(SELECT id_gry 
+FROM gry 
+WHERE 
+kategoria = "strategiczna");
+
+
+
+
+
+----Zadanie 6
+SELECT 
+    SUM(ocena) AS [suma ocen],
+    COUNT(ocena) AS [liczba ocen]
+FROM oceny
+WHERE 
+id_gry IN
+(SELECT id_gry 
+FROM gry 
+WHERE 
+kategoria = "strategiczna");
+
+
+
+
+
+----Zadanie 7
+SELECT
+    imie,
+    nazwisko
+FROM gracze
+WHERE
+    id_gracza IN 
+(SELECT
+  id_gracza
+ FROM oceny
+ WHERE 
+stan = "chce kupic" AND ocena = (SELECT MIN(ocena)
+ FROM oceny)
+ );
+
+
+
+
+----Zadanie 8
+SELECT *
+FROM gry
+WHERE
+id_gry IN
+ (SELECT id_gry 
+FROM oceny 
+WHERE ocena = (SELECT ROUND(AVG(ocena))
+ FROM oceny)
+)
+ORDER BY
+  kategoria ASC,
+  nazwa ASC;
+
+
+
+
+----Zadanie 9
+SELECT 
+( SELECT
+COUNT(id_gracza) AS [parzyste]
+FROM gracze
+WHERE id_gracza MOD 2 = 0),
+( SELECT
+COUNT(id_gracza) AS [nieparzyste]
+FROM gracze
+WHERE id_gracza MOD 2 <> 0)
+FROM gracze;
+
+
+
+
